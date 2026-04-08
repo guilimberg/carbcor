@@ -32,8 +32,8 @@ print(res["correction"])      # correction delta
 # Since it parses 1 star at a time, it takes ~10min for each 2.5k stars.
 df = pd.DataFrame({
     "logg": [0.88, -4.82, 0.50], # GDR3_526285  [Limberg, Placco et al. (2025)](https://ui.adsabs.harvard.edu/abs/2025ApJ...989L..18L/abstract)
-    "feh":  [1.89, -4.11, 2.20],  # HE 0144-4657 [Placco, Limberg et al. (2026)](https://ui.adsabs.harvard.edu/abs/2026ApJ..1000L..34P/abstract)
-    "cfe":  [2.02, -4.06, 1.53],   # GDR3 47959   [Limberg, Placco et al. (2026)] --> submitted
+    "feh":  [1.89, -4.11, 2.20], # HE 0144-4657 [Placco, Limberg et al. (2026)](https://ui.adsabs.harvard.edu/abs/2026ApJ..1000L..34P/abstract)
+    "cfe":  [2.02, -4.06, 1.53], # GDR3 47959   [Limberg, Placco et al. (2026)] --> submitted
 })
 df_cor = apply_carbon_corrections(df)
 print(df_cor[["cfe", "cfe_corrected", "correction"]])
@@ -43,7 +43,7 @@ print(df_cor[["cfe", "cfe_corrected", "correction"]])
 
 ```bash
 # Query a single star
-carbcor query 0.88 -4.82 0.50
+carbcor query 0.88 -4.82 0.50 # GDR3_526285 --> should give correction == +0.68, i.e., cfe_corrected == 0.5 + 0.68 == 1.18
 
 # Process a CSV file
 carbcor batch stars.csv -o corrected.csv
